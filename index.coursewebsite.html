@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Modern Online Learning Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #38bdf8;
+            --background: #f8fafc;
+            --card-bg: #fff;
+            --gradient: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+            --shadow: 0 4px 24px rgba(37,99,235,0.08);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: #1e293b;
+            margin: 0;
+        }
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary) !important;
+            letter-spacing: 1px;
+        }
+        .nav-link {
+            color: #1e293b !important;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            transition: color 0.2s;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: var(--primary) !important;
+        }
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient), url('https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+            color: #fff;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            text-align: center;
+        }
+        .hero-overlay {
+            background: rgba(30, 64, 175, 0.55);
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        .hero-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            letter-spacing: -1px;
+        }
+        .hero-section p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .btn-cta {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 999px;
+            padding: 0.85rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            box-shadow: 0 4px 16px rgba(56,189,248,0.15);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-cta:hover, .btn-cta:focus {
+            background: #0ea5e9;
+            color: #fff;
+            transform: translateY(-2px) scale(1.04);
+        }
+        /* About Section */
+        .about-section {
+            background: #fff;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            margin: 3rem 0;
+            padding: 3.5rem 0;
+        }
+        .about-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .about-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+        }
+        .about-section p {
+            font-size: 1.15rem;
+        }
+        /* Courses Section */
+        .courses-section {
+            padding: 3.5rem 0 2rem 0;
+        }
+        .courses-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 2.2rem;
+        }
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 1.25rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.18s, box-shadow 0.18s;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .course-card:hover {
+            transform: translateY(-6px) scale(1.025);
+            box-shadow: 0 8px 32px rgba(37,99,235,0.13);
+        }
+        .course-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.2s;
+        }
+        .course-card:hover img {
+            transform: scale(1.04);
+        }
+        .course-card .card-body {
+            flex: 1 1 auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        .course-card .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+        }
+        .course-card .card-text {
+            font-size: 1rem;
+            color: #334155;
+            margin-bottom: 1.2rem;
+            flex: 1 1 auto;
+        }
+        .btn-enroll {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 999px;
+            font-weight: 600;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-enroll:hover, .btn-enroll:focus {
+            background: var(--secondary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        .view-all-btn {
+            margin: 2.5rem auto 0 auto;
+            display: block;
+            background: var(--gradient);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 999px;
+            border: none;
+            padding: 0.7rem 2.2rem;
+            font-size: 1.08rem;
+            box-shadow: 0 2px 12px rgba(37,99,235,0.10);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .view-all-btn:hover, .view-all-btn:focus {
+            background: linear-gradient(90deg, #38bdf8 0%, #2563eb 100%);
+            color: #fff;
+            transform: scale(1.04);
+        }
+        /* Features/Facilities Section */
+        .features-section {
+            background: linear-gradient(90deg, #e0e7ff 0%, #f0f9ff 100%);
+            padding: 3.5rem 0;
+        }
+        .feature-card {
+            background: #fff;
+            border-radius: 1.25rem;
+            box-shadow: var(--shadow);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(37,99,235,0.10);
+        }
+        .feature-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        /* Testimonials Section */
+        .testimonials-section {
+            background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+            color: #fff;
+            padding: 3.5rem 0;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.13);
+            border-radius: 1.25rem;
+            box-shadow: 0 2px 12px rgba(30,64,175,0.10);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            transition: transform 0.18s, box-shadow 0.18s;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(37,99,235,0.13);
+        }
+        .testimonial-card .fa-quote-left {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 0.7rem;
+        }
+        .testimonial-card h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: #fff;
+            margin-top: 1.2rem;
+        }
+        .testimonial-card .text-muted {
+            color: #e0e7ff !important;
+            font-size: 0.98rem;
+        }
+        /* CTA Section */
+        .cta-section {
+            background: var(--gradient);
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+            border-radius: 1.5rem;
+            margin: 3rem 0;
+            box-shadow: var(--shadow);
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            margin-bottom: 1.2rem;
+        }
+        /* Footer */
+        .footer {
+            background: #1e293b;
+            color: #fff;
+            padding: 2.5rem 0 1rem 0;
+        }
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: #fff;
+        }
+        .footer .social-icons a {
+            font-size: 1.3rem;
+            margin-right: 1rem;
+            color: #fff;
+            transition: color 0.2s;
+        }
+        .footer .social-icons a:hover {
+            color: var(--accent);
+        }
+        /* Responsive */
+        @media (max-width: 767px) {
+            .hero-section h1 { font-size: 2.1rem; }
+            .about-section h2, .courses-section h2, .features-section h2, .cta-section h2 { font-size: 1.5rem; }
+            .course-card img { height: 140px; }
+            .feature-card, .testimonial-card { padding: 1.2rem 0.7rem; }
+        }
+        @media (max-width: 575px) {
+            .about-section, .cta-section { padding: 2rem 0; }
+            .footer { padding: 1.5rem 0 0.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">EduLearn</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section position-relative">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content py-5">
+            <h1>Empower Your Future with EduLearn</h1>
+            <p>Discover world-class courses, expert instructors, and a vibrant learning community. Start your journey to success today.</p>
+            <a href="#courses" class="btn btn-cta mt-2">Explore Courses</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="text-center mb-4">About EduLearn</h2>
+            <div class="row align-items-center g-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="d-flex align-items-start mb-3">
+                        <span class="about-icon me-3"><i class="fas fa-graduation-cap"></i></span>
+                        <div>
+                            <p><strong>EduLearn</strong> is a modern online learning platform designed to inspire, educate, and empower students and professionals globally. We curate the best courses from top providers, ensuring quality and relevance for every learner.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start">
+                        <span class="about-icon me-3"><i class="fas fa-lightbulb"></i></span>
+                        <div>
+                            <p>With interactive tools, live sessions, and a supportive community, EduLearn makes learning engaging, accessible, and effective for everyone.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded-4 shadow" alt="About EduLearn" style="max-height:340px;object-fit:cover;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section (Highlight) -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2 class="text-center mb-4">Featured Courses</h2>
+            <div class="row g-4" id="featured-courses">
+                <!-- 4 Featured Courses -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="Web Development" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Web Development Bootcamp</div>
+                            <div class="card-text">Master HTML, CSS, JavaScript, and React to build modern, responsive websites.</div>
+                            <a href="https://www.udemy.com/course/the-web-developer-bootcamp/" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <!-- Fixed Data Science image -->
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="Data Science" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Data Science Fundamentals</div>
+                            <div class="card-text">Learn Python, machine learning, and advanced data analysis from industry experts.</div>
+                            <a href="https://www.coursera.org/specializations/data-science-python" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Graphic Design" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Graphic Design Mastery</div>
+                            <div class="card-text">Create stunning visuals using Adobe Photoshop, Illustrator, and modern design tools.</div>
+                            <a href="https://www.udemy.com/course/graphic-design-masterclass-learn-great-design/" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=400&q=80" alt="Python Programming" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Python Programming</div>
+                            <div class="card-text">From basics to advanced AI and automation with Python. Start coding today!</div>
+                            <a href="https://www.edx.org/learn/python" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Hidden: All Courses (expandable) -->
+            <div class="row g-4 mt-1" id="all-courses" style="display:none;">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Digital Marketing" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Digital Marketing Pro</div>
+                            <div class="card-text">Master SEO, social media, and content marketing strategies for business growth.</div>
+                            <a href="https://www.coursera.org/specializations/digital-marketing" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=400&q=80" alt="Cloud Computing" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Cloud Computing Essentials</div>
+                            <div class="card-text">Explore AWS, Azure, and modern cloud infrastructure for scalable solutions.</div>
+                            <a href="https://www.coursera.org/learn/cloud-computing" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=400&q=80" alt="Cybersecurity" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Cybersecurity Basics</div>
+                            <div class="card-text">Learn to protect systems and data from cyber threats and vulnerabilities.</div>
+                            <a href="https://www.edx.org/learn/cybersecurity" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=80" alt="Mobile App Development" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Mobile App Development</div>
+                            <div class="card-text">Build apps for iOS and Android using Flutter and React Native frameworks.</div>
+                            <a href="https://www.udemy.com/course/flutter-bootcamp-with-dart/" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <!-- Fixed Artificial Intelligence image -->
+                        <img src="Artificial Intelligence.jpg" alt="Artificial Intelligence" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Artificial Intelligence</div>
+                            <div class="card-text">Dive into AI, neural networks, and deep learning technologies.</div>
+                            <a href="https://www.coursera.org/learn/ai-for-everyone" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80" alt="DevOps" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">DevOps Masterclass</div>
+                            <div class="card-text">Learn CI/CD pipelines, Docker, and Kubernetes for modern deployments.</div>
+                            <a href="https://www.udemy.com/course/devops-masterclass-ci-cd-devops-with-jenkins/" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80" alt="Blockchain" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">Blockchain Fundamentals</div>
+                            <div class="card-text">Understand smart contracts, Ethereum, and decentralized apps.</div>
+                            <a href="https://www.coursera.org/learn/blockchain-basics" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="course-card h-100">
+                        <!-- Fixed UX/UI Design Essentials image -->
+                        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="UX/UI Design Essentials" />
+                        <div class="card-body d-flex flex-column">
+                            <div class="card-title">UX/UI Design Essentials</div>
+                            <div class="card-text">Create user-friendly interfaces with Figma and user testing.</div>
+                            <a href="https://www.coursera.org/specializations/ui-ux-design" class="btn btn-enroll mt-auto" target="_blank" rel="noopener">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="view-all-btn" id="viewAllBtn" aria-expanded="false" aria-controls="all-courses">View All Courses <i class="fas fa-chevron-down ms-2"></i></button>
+        </div>
+    </section>
+
+    <!-- Facilities/Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2 class="text-center mb-4">Our Facilities & Features</h2>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="feature-title">Learn Anywhere</div>
+                        <div>Access courses on any device, at your own pace, with our seamless platform.</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                        <div class="feature-title">Expert Instructors</div>
+                        <div>Learn from industry leaders with real-world experience and expertise.</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon"><i class="fas fa-award"></i></div>
+                        <div class="feature-title">Certified Courses</div>
+                        <div>Earn globally recognized certificates to boost your career prospects.</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon"><i class="fas fa-question-circle"></i></div>
+                        <div class="feature-title">Interactive Quizzes</div>
+                        <div>Test your knowledge with engaging quizzes and track your progress.</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon"><i class="fas fa-video"></i></div>
+                        <div class="feature-title">Live Classes</div>
+                        <div>Join live sessions for real-time interaction with instructors and peers.</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="feature-card h-100">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <div class="feature-title">Community Support</div>
+                        <div>Connect with a global community of learners for collaboration and support.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <h2 class="text-center mb-4">What Our Students Say</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="testimonial-card h-100">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"EduLearn's curated courses helped me land my dream job!"</p>
+                        <h5>Sahiti</h5>
+                        <div class="text-muted">Web Developer</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="testimonial-card h-100">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"The platform's flexibility and quality content are unmatched."</p>
+                        <h5>Phani</h5>
+                        <div class="text-muted">Data Scientist</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="testimonial-card h-100">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"I mastered graphic design in weeks thanks to EduLearn!"</p>
+                        <h5>Vinay</h5>
+                        <div class="text-muted">Graphic Designer</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="testimonial-card h-100">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"The AI course opened new career paths for me."</p>
+                        <h5>Sharma</h5>
+                        <div class="text-muted">AI Engineer</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="testimonial-card h-100">
+                        <i class="fas fa-quote-left"></i>
+                        <p>"EduLearn made learning accessible and engaging."</p>
+                        <h5>Sai Madhav</h5>
+                        <div class="text-muted">Marketing Specialist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section id="cta" class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Learning?</h2>
+            <p>Join EduLearn and unlock your potential with our curated, expert-led courses from top platforms.</p>
+            <a href="#courses" class="btn btn-cta mt-2">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-12 col-md-4">
+                    <h5>About EduLearn</h5>
+                    <p>EduLearn connects learners with top-tier courses from leading platforms, ensuring quality education for all.</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#features">Facilities</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h5>Contact & Social</h5>
+                    <p>Email: <a href="mailto:info@edulearn.com">info@edulearn.com</a></p>
+                    <p>Phone: +91 9988772345</p>
+                    <div class="social-icons mt-2">
+                        <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <p class="mt-2 mb-0">Dasari Street , Hyderabad</p>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p class="mb-0">&copy; 2025 EduLearn. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script>
+        // Smooth scrolling for in-page navigation links
+        document.querySelectorAll('.nav-link[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Expand/Collapse All Courses
+        const viewAllBtn = document.getElementById('viewAllBtn');
+        const allCourses = document.getElementById('all-courses');
+        let expanded = false;
+        viewAllBtn.addEventListener('click', function() {
+            expanded = !expanded;
+            allCourses.style.display = expanded ? 'flex' : 'none';
+            allCourses.style.flexWrap = 'wrap';
+            this.innerHTML = expanded ? 'Hide Courses <i class="fas fa-chevron-up ms-2"></i>' : 'View All Courses <i class="fas fa-chevron-down ms-2"></i>';
+            this.setAttribute('aria-expanded', expanded);
+            if (expanded) {
+                allCourses.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+
+        // Accessibility: allow keyboard toggle for View All
+        viewAllBtn.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                viewAllBtn.click();
+            }
+        });
+    </script>
+</body>
+</html>
